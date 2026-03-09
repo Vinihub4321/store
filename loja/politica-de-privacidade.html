@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidade - Party Organization</title>
+    <style>
+        /* Reset e Estilos Globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #8B5CF6;
+            --secondary-color: #06B6D4;
+            --dark-color: #1F2937;
+            --light-color: #F3F4F6;
+            --accent-color: #FCD34D;
+            --text-color: #374151;
+            --border-radius: 10px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navegação */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--box-shadow);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Seção Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .hero-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Conteúdo Principal */
+        .privacy-content {
+            padding: 60px 0;
+            background-color: white;
+        }
+
+        .privacy-content h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .privacy-content h3 {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .privacy-content p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .privacy-content ul, .privacy-content ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .privacy-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .privacy-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .privacy-content table thead {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+        }
+
+        .privacy-content table th,
+        .privacy-content table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .privacy-content table tbody tr:hover {
+            background-color: var(--light-color);
+        }
+
+        .privacy-content table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .info-box {
+            background-color: var(--light-color);
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+        }
+
+        .info-box strong {
+            color: var(--primary-color);
+        }
+
+        .last-update {
+            background-color: #f0f9ff;
+            border-left: 4px solid var(--secondary-color);
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-radius: var(--border-radius);
+            font-size: 0.95rem;
+            color: var(--dark-color);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer p {
+            margin: 0.5rem 0;
+        }
+
+        .footer-links {
+            margin-top: 1rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero-content h2 {
+                font-size: 1.8rem;
+            }
+
+            .privacy-content h2 {
+                font-size: 1.6rem;
+            }
+
+            .privacy-content h3 {
+                font-size: 1.2rem;
+            }
+
+            .privacy-content table {
+                font-size: 0.9rem;
+            }
+
+            .privacy-content table th,
+            .privacy-content table td {
+                padding: 0.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: 1.3rem;
+            }
+
+            .nav-links {
+                gap: 0.5rem;
+                font-size: 0.8rem;
+            }
+
+            .hero-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .privacy-content {
+                padding: 30px 0;
+            }
+
+            .privacy-content h2 {
+                font-size: 1.4rem;
+            }
+
+            .privacy-content h3 {
+                font-size: 1.1rem;
+            }
+
+            .privacy-content table {
+                font-size: 0.85rem;
+            }
+
+            .privacy-content table th,
+            .privacy-content table td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegação -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>🎉 Party Organization</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Voltar ao Site</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Seção Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Política de Privacidade</h2>
+                <p>Conheça como protegemos seus dados pessoais</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conteúdo Principal -->
+    <section class="privacy-content">
+        <div class="container">
+            <div class="last-update">
+                <strong>Última atualização:</strong> 9 de março de 2026
+            </div>
+
+            <p>Bem-vindo à Party Organization! Valorizamos a sua privacidade e a proteção dos seus dados pessoais. Esta Política de Privacidade descreve como coletamos, usamos, armazenamos e compartilhamos as suas informações quando você utiliza os nossos serviços, em conformidade com a Lei Geral de Proteção de Dados Pessoais (LGPD) do Brasil.</p>
+
+            <p>Ao utilizar os nossos serviços, você concorda com as práticas descritas nesta política.</p>
+
+            <!-- Seção 1 -->
+            <h2>1. Dados Coletados</h2>
+
+            <p>Coletamos diferentes tipos de dados pessoais para fornecer e melhorar os nossos serviços. Os dados podem ser fornecidos diretamente por você ou coletados automaticamente.</p>
+
+            <h3>1.1. Dados Fornecidos por Você</h3>
+
+            <p>Estes são os dados que você nos fornece ativamente ao preencher formulários em nosso site, como o formulário de orçamento ou de contato:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo de Dado</th>
+                        <th>Obrigatório?</th>
+                        <th>Finalidade Principal</th>
+                        <th>Armazenamento</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Nome Completo</td>
+                        <td>Sim</td>
+                        <td>Identificação do cliente para personalização do orçamento e comunicação.</td>
+                        <td>Banco de dados seguro</td>
+                    </tr>
+                    <tr>
+                        <td>Email</td>
+                        <td>Sim</td>
+                        <td>Contato para envio de orçamentos, confirmações e outras comunicações relevantes.</td>
+                        <td>Banco de dados seguro</td>
+                    </tr>
+                    <tr>
+                        <td>Telefone</td>
+                        <td>Sim</td>
+                        <td>Contato direto para esclarecimento de detalhes do evento e suporte.</td>
+                        <td>Banco de dados seguro</td>
+                    </tr>
+                    <tr>
+                        <td>Data do Evento</td>
+                        <td>Sim</td>
+                        <td>Planejamento e agendamento dos serviços de organização de festas.</td>
+                        <td>Banco de dados seguro</td>
+                    </tr>
+                    <tr>
+                        <td>Tipo de Evento</td>
+                        <td>Sim</td>
+                        <td>Compreensão da natureza do evento para adequação dos serviços e orçamento.</td>
+                        <td>Banco de dados seguro</td>
+                    </tr>
+                    <tr>
+                        <td>Número de Convidados</td>
+                        <td>Sim</td>
+                        <td>Dimensionamento dos serviços e cálculo do orçamento.</td>
+                        <td>Banco de dados seguro</td>
+                    </tr>
+                    <tr>
+                        <td>Serviços Desejados</td>
+                        <td>Não</td>
+                        <td>Personalização do orçamento de acordo com as preferências do cliente.</td>
+                        <td>Banco de dados seguro</td>
+                    </tr>
+                    <tr>
+                        <td>Observações Adicionais</td>
+                        <td>Não</td>
+                        <td>Atender a solicitações especiais e necessidades específicas do cliente.</td>
+                        <td>Banco de dados seguro</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>1.2. Dados Coletados Automaticamente</h3>
+
+            <p>Quando você acessa nosso site, podemos coletar automaticamente algumas informações sobre seu dispositivo e sua navegação:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo de Dado</th>
+                        <th>Obrigatório?</th>
+                        <th>Finalidade Principal</th>
+                        <th>Armazenamento</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Endereço IP</td>
+                        <td>Sim (implícito)</td>
+                        <td>Segurança da informação, prevenção de fraudes, diagnóstico de problemas técnicos e análise geográfica agregada.</td>
+                        <td>Logs de servidor</td>
+                    </tr>
+                    <tr>
+                        <td>Cookies</td>
+                        <td>Não (com consentimento)</td>
+                        <td>Personalização da experiência, manutenção de sessão, lembrança de preferências e análise de tráfego.</td>
+                        <td>Navegador do usuário</td>
+                    </tr>
+                    <tr>
+                        <td>Dados de Navegação</td>
+                        <td>Não (com consentimento)</td>
+                        <td>Análise de tendências, administração do site e coleta de informações demográficas.</td>
+                        <td>Ferramentas de análise</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Seção 2 -->
+            <h2>2. Finalidade do Uso dos Dados</h2>
+
+            <p>Utilizamos os dados coletados para as seguintes finalidades:</p>
+
+            <ul>
+                <li><strong>Fornecer e Gerenciar Nossos Serviços:</strong> Para processar suas solicitações de orçamento, agendar eventos e entregar os serviços contratados.</li>
+                <li><strong>Comunicação:</strong> Para entrar em contato com você sobre seus orçamentos, eventos, atualizações de serviço e informações relevantes.</li>
+                <li><strong>Melhoria Contínua:</strong> Para entender como nossos serviços são utilizados e aprimorar a experiência do usuário, a funcionalidade do site e a oferta de serviços.</li>
+                <li><strong>Marketing (com consentimento):</strong> Para enviar informações sobre promoções, novos serviços ou eventos que possam ser do seu interesse, caso você tenha optado por recebê-las.</li>
+                <li><strong>Segurança:</strong> Para proteger nossos sistemas e usuários contra fraudes, atividades não autorizadas e outras ameaças à segurança.</li>
+                <li><strong>Conformidade Legal:</strong> Para cumprir com obrigações legais e regulatórias, incluindo a LGPD.</li>
+            </ul>
+
+            <!-- Seção 3 -->
+            <h2>3. Compartilhamento de Dados</h2>
+
+            <p>A Party Organization não vende, aluga ou comercializa seus dados pessoais com terceiros. O compartilhamento de dados ocorre apenas nas seguintes situações e sempre com o mínimo de dados necessários:</p>
+
+            <ul>
+                <li><strong>Parceiros de Serviço:</strong> Podemos compartilhar dados com fornecedores e parceiros que nos auxiliam na prestação dos nossos serviços (ex: empresas de buffet, decoradores, fornecedores de brinquedos), sempre sob rigorosos acordos de confidencialidade e proteção de dados.</li>
+                <li><strong>Autoridades Legais:</strong> Em resposta a solicitações legais válidas, como ordens judiciais ou intimações, ou para cumprir com a legislação aplicável.</li>
+                <li><strong>Proteção de Direitos:</strong> Para proteger os direitos, propriedade ou segurança da Party Organization, de nossos usuários ou de terceiros.</li>
+            </ul>
+
+            <!-- Seção 4 -->
+            <h2>4. Uso de Cookies</h2>
+
+            <p>Nosso site utiliza cookies para melhorar a sua experiência de navegação. Cookies são pequenos arquivos de texto armazenados no seu dispositivo. Utilizamos cookies para:</p>
+
+            <ul>
+                <li><strong>Funcionalidade:</strong> Lembrar suas preferências e configurações.</li>
+                <li><strong>Desempenho:</strong> Analisar como nosso site é utilizado e monitorar seu desempenho.</li>
+                <li><strong>Publicidade:</strong> Personalizar anúncios e conteúdo (se aplicável e com seu consentimento).</li>
+            </ul>
+
+            <p>Você pode gerenciar suas preferências de cookies através das configurações do seu navegador. A desativação de certos cookies pode afetar a funcionalidade do site.</p>
+
+            <!-- Seção 5 -->
+            <h2>5. Armazenamento e Segurança dos Dados</h2>
+
+            <p>Implementamos medidas de segurança técnicas e administrativas para proteger seus dados pessoais contra acesso não autorizado, uso indevido, divulgação, alteração ou destruição. Seus dados são armazenados em servidores seguros e o acesso é restrito a pessoal autorizado que necessita dessas informações para desempenhar suas funções.</p>
+
+            <div class="info-box">
+                <strong>Importante:</strong> Embora nos esforcemos para proteger suas informações, nenhum sistema é completamente imune a falhas. Recomendamos que você também tome precauções para proteger seus dados pessoais, como usar senhas fortes e não compartilhá-las.
+            </div>
+
+            <!-- Seção 6 -->
+            <h2>6. Direitos do Usuário (Titular dos Dados)</h2>
+
+            <p>De acordo com a LGPD, você possui os seguintes direitos em relação aos seus dados pessoais:</p>
+
+            <ul>
+                <li><strong>Acesso:</strong> Confirmar a existência de tratamento e obter acesso aos seus dados.</li>
+                <li><strong>Correção:</strong> Solicitar a correção de dados incompletos, inexatos ou desatualizados.</li>
+                <li><strong>Anonimização, Bloqueio ou Eliminação:</strong> Solicitar a anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade com a LGPD.</li>
+                <li><strong>Portabilidade:</strong> Solicitar a portabilidade dos seus dados a outro fornecedor de serviço ou produto, mediante requisição expressa.</li>
+                <li><strong>Eliminação:</strong> Solicitar a eliminação dos dados pessoais tratados com o seu consentimento, exceto nas hipóteses previstas em lei.</li>
+                <li><strong>Informação:</strong> Obter informações sobre as entidades públicas e privadas com as quais a Party Organization realizou uso compartilhado de dados.</li>
+                <li><strong>Revogação do Consentimento:</strong> Revogar o seu consentimento a qualquer momento, sem que isso afete a legalidade do tratamento realizado antes da revogação.</li>
+            </ul>
+
+            <p>Para exercer qualquer um desses direitos, por favor, entre em contato conosco através dos canais indicados na seção de Contato.</p>
+
+            <!-- Seção 7 -->
+            <h2>7. Contato do Responsável</h2>
+
+            <p>Para quaisquer dúvidas, solicitações ou para exercer seus direitos como titular dos dados, você pode entrar em contato com o nosso Encarregado de Dados (DPO) através do seguinte canal:</p>
+
+            <div class="info-box">
+                <strong>Email:</strong> privacidade@partyorganization.com<br>
+                <strong>Telefone:</strong> (11) 3000-0000<br>
+                <strong>Horário de Atendimento:</strong> Segunda a Sexta, 9h às 18h
+            </div>
+
+            <!-- Seção 8 -->
+            <h2>8. Alterações nesta Política</h2>
+
+            <p>Podemos atualizar esta Política de Privacidade periodicamente para refletir mudanças em nossas práticas, tecnologia, requisitos legais ou outros fatores. Notificaremos você sobre alterações significativas através de um aviso destacado em nosso site ou por outros meios apropriados. Sua continuação no uso do site após tais notificações constituirá sua aceitação das alterações.</p>
+
+            <p style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid var(--accent-color); font-style: italic; color: var(--text-color);">
+                Obrigado por confiar na Party Organization. Valorizamos sua privacidade e nos comprometemos a proteger seus dados pessoais.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Party Organization. Todos os direitos reservados.</p>
+            <div class="footer-links">
+                <a href="index.html">Voltar ao Site</a>
+                <a href="politica-de-privacidade.html">Política de Privacidade</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

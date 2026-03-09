@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Party Organization - Organize sua Festa Perfeita</title>
+    <style>
+/* Conteúdo do style.css */
+/* Reset e Estilos Globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #8B5CF6;
+    --secondary-color: #06B6D4;
+    --dark-color: #1F2937;
+    --light-color: #F3F4F6;
+    --accent-color: #FCD34D;
+    --text-color: #374151;
+    --border-radius: 10px;
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: #fff;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navegação */
+.navbar {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--box-shadow);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h1 {
+    color: white;
+    font-size: 1.8rem;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.3s ease;
+    cursor: pointer;
+}
+
+.nav-links a:hover {
+    opacity: 0.8;
+}
+
+/* Seção Hero */
+.hero {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: 100px 0;
+    text-align: center;
+}
+
+.hero-content h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    animation: fadeInDown 0.8s ease;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Botões */
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: var(--dark-color);
+}
+
+.btn-primary:hover {
+    background-color: #FBD534;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #0891b2;
+    transform: translateY(-2px);
+}
+
+/* Seção Serviços */
+.servicos {
+    padding: 80px 0;
+    background-color: var(--light-color);
+}
+
+.servicos h2,
+.clientes h2,
+.parceiros h2,
+.sobre h2,
+.contato h2,
+.orcamento-section h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--text-color);
+    margin-bottom: 3rem;
+}
+
+.servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.servico-card {
+    background: white;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.servico-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.servico-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.servico-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.servico-card p {
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+}
+
+/* Seção Sobre */
+.sobre {
+    padding: 80px 0;
+    background-color: white;
+}
+
+.sobre-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.sobre-text h3 {
+    color: var(--primary-color);
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.sobre-text ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.sobre-text li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.sobre-text li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+
+.sobre-stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.stat-box {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    text-align: center;
+}
+
+.stat-box h4 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Seção Clientes */
+.clientes {
+    padding: 80px 0;
+    background-color: var(--light-color);
+}
+
+.clientes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.cliente-card {
+    background: white;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.cliente-card:hover {
+    transform: translateY(-5px);
+}
+
+.cliente-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.cliente-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+/* Seção Parceiros */
+.parceiros {
+    padding: 80px 0;
+    background-color: white;
+}
+
+.parceiros-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.parceiro-card {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.parceiro-card:hover {
+    transform: scale(1.05);
+}
+
+.parceiro-card h3 {
+    margin-bottom: 1rem;
+}
+
+/* Seção Orçamento */
+.orcamento-section {
+    padding: 80px 0;
+    background-color: var(--light-color);
+}
+
+.orcamento-container {
+    background: white;
+    padding: 3rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.form-section {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.form-section:last-of-type {
+    border-bottom: none;
+}
+
+.form-section h3 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+}
+
+.form-hint {
+    color: var(--text-color);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+}
+
+.servicos-checkbox {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.checkbox-group {
+    background-color: var(--light-color);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 1rem;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+.privacy-checkbox {
+    background-color: #fef3c7;
+    border-left: 4px solid #f59e0b;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin: 1.5rem 0;
+}
+
+.privacy-checkbox label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.privacy-checkbox input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #f59e0b;
+    margin-top: 0.25rem;
+    flex-shrink: 0;
+}
+
+.privacy-checkbox a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.privacy-checkbox a:hover {
+    text-decoration: underline;
+}
+
+.checkbox-text {
+    font-size: 1.1rem;
+}
+
+.opcoes-servico {
+    display: none;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #d1d5db;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem;
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+}
+
+.radio-label:hover {
+    background-color: rgba(139, 92, 246, 0.05);
+}
+
+.radio-label input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--secondary-color);
+}
+
+.radio-label span {
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.orcamento-resumo {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    margin: 2rem 0;
+}
+
+.orcamento-resumo h3 {
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.resumo-detalhes {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.resumo-detalhes ul {
+    list-style: none;
+    padding: 0;
+}
+
+.resumo-detalhes li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.resumo-detalhes li:last-child {
+    border-bottom: none;
+}
+
+.resumo-detalhes p {
+    margin: 0;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+.resumo-total {
+    text-align: right;
+}
+
+.resumo-total h2 {
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 2rem;
+}
+
+.form-buttons button {
+    min-width: 150px;
+}
+
+/* Seção Contato */
+.contato {
+    padding: 80px 0;
+    background-color: white;
+}
+
+.contato-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+.contato-info h3 {
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+}
+
+.info-item {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.info-item .icon {
+    font-size: 2rem;
+}
+
+.info-item h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.contato-form {
+    background-color: var(--light-color);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+}
+
+.contato-form h3 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.contato-form input,
+.contato-form textarea {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.contato-form input:focus,
+.contato-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+}
+
+/* Footer */
+.footer {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.footer p {
+    margin: 0.5rem 0;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .nav-links {
+        gap: 1rem;
+        font-size: 0.9rem;
+    }
+
+    .hero-content h2 {
+        font-size: 2rem;
+    }
+
+    .servicos h2,
+    .clientes h2,
+    .parceiros h2,
+    .sobre h2,
+    .contato h2,
+    .orcamento-section h2 {
+        font-size: 2rem;
+    }
+
+    .sobre-content,
+    .contato-content {
+        grid-template-columns: 1fr;
+    }
+
+    .sobre-stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .servicos-grid,
+    .clientes-grid,
+    .parceiros-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .form-buttons button {
+        width: 100%;
+    }
+
+    .orcamento-container {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo h1 {
+        font-size: 1.3rem;
+    }
+
+    .nav-links {
+        gap: 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    .hero-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .sobre-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-box h4 {
+        font-size: 2rem;
+    }
+
+    .orcamento-container {
+        padding: 1rem;
+    }
+
+    .form-section {
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Navegação -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>🎉 Party Organization</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" onclick="scrollToSection('home')">Início</a></li>
+                <li><a href="#servicos" onclick="scrollToSection('servicos')">Serviços</a></li>
+                <li><a href="#sobre" onclick="scrollToSection('sobre')">Sobre</a></li>
+                <li><a href="#parceiros" onclick="scrollToSection('parceiros')">Parceiros</a></li>
+                <li><a href="#orcamento" onclick="scrollToSection('orcamento')">Orçamento</a></li>
+                <li><a href="#contato" onclick="scrollToSection('contato')">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Seção Home -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Organize sua Festa Perfeita</h2>
+                <p>Oferecemos soluções completas para festas de todos os tipos: desde crianças até casamentos!</p>
+                <button class="btn btn-primary" onclick="scrollToSection('servicos')">Conheça Nossos Serviços</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Serviços -->
+    <section id="servicos" class="servicos">
+        <div class="container">
+            <h2>Nossos Serviços</h2>
+            <p class="section-subtitle">Temos tudo o que você precisa para uma festa inesquecível</p>
+            
+            <div class="servicos-grid">
+                <div class="servico-card">
+                    <div class="servico-icon">🍽️</div>
+                    <h3>Buffet</h3>
+                    <p>Opções variadas de comidas e pratos principais para satisfazer todos os seus convidados.</p>
+                </div>
+
+                <div class="servico-card">
+                    <div class="servico-icon">🍰</div>
+                    <h3>Sobremesas</h3>
+                    <p>Deliciosas sobremesas e doces para adoçar sua celebração.</p>
+                </div>
+
+                <div class="servico-card">
+                    <div class="servico-icon">🥤</div>
+                    <h3>Bebidas</h3>
+                    <p>Bebidas refrescantes de qualidade para manter seus convidados satisfeitos.</p>
+                </div>
+
+                <div class="servico-card">
+                    <div class="servico-icon">🎪</div>
+                    <h3>Brinquedos e Diversão</h3>
+                    <p>Atividades e brinquedos para entreter crianças e adultos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Sobre -->
+    <section id="sobre" class="sobre">
+        <div class="container">
+            <h2>Sobre Nós</h2>
+            <div class="sobre-content">
+                <div class="sobre-text">
+                    <h3>Quem Somos</h3>
+                    <p>A Party Organization é uma empresa especializada em organização de festas de todos os tipos. Temos experiência em organizar eventos para crianças, adolescentes, adultos e até casamentos.</p>
+                    
+                    <h3>Nossa Proposta de Valor</h3>
+                    <p>Oferecemos uma solução completa e flexível para sua festa. O valor pode variar dependendo do que você deseja: buffet, sobremesas, bebidas e brinquedos. Todos os nossos serviços são personalizáveis de acordo com suas necessidades.</p>
+                    
+                    <h3>Recursos Principais</h3>
+                    <ul>
+                        <li>Equipamentos para manter a temperatura ideal dos alimentos</li>
+                        <li>Sistemas modernos para deixar a comida sempre fresca</li>
+                        <li>Equipe treinada e atenciosa</li>
+                        <li>Atendimento online 24/7</li>
+                    </ul>
+                </div>
+
+                <div class="sobre-stats">
+                    <div class="stat-box">
+                        <h4>500+</h4>
+                        <p>Festas Organizadas</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>98%</h4>
+                        <p>Clientes Satisfeitos</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>4</h4>
+                        <p>Parceiros Principais</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Segmentos de Clientes -->
+    <section id="clientes" class="clientes">
+        <div class="container">
+            <h2>Para Quem Trabalhamos</h2>
+            <p class="section-subtitle">Atendemos todos que querem fazer festas memoráveis</p>
+            
+            <div class="clientes-grid">
+                <div class="cliente-card">
+                    <div class="cliente-icon">👧</div>
+                    <h3>Festas Infantis</h3>
+                    <p>Festas divertidas e seguras para crianças com brinquedos e atividades.</p>
+                </div>
+
+                <div class="cliente-card">
+                    <div class="cliente-icon">🎂</div>
+                    <h3>Aniversários</h3>
+                    <p>Celebre seu aniversário com estilo e qualidade.</p>
+                </div>
+
+                <div class="cliente-card">
+                    <div class="cliente-icon">💒</div>
+                    <h3>Casamentos</h3>
+                    <p>Seu dia especial merece uma festa perfeita e memorável.</p>
+                </div>
+
+                <div class="cliente-card">
+                    <div class="cliente-icon">🎊</div>
+                    <h3>Eventos Corporativos</h3>
+                    <p>Eventos profissionais com catering de qualidade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Parceiros -->
+    <section id="parceiros" class="parceiros">
+        <div class="container">
+            <h2>Nossos Parceiros</h2>
+            <p class="section-subtitle">Trabalhamos com os melhores fornecedores</p>
+            
+            <div class="parceiros-grid">
+                <div class="parceiro-card">
+                    <h3>🍽️ Restaurante da Neca</h3>
+                    <p>Fornecedor de pratos principais e buffet de qualidade.</p>
+                </div>
+
+                <div class="parceiro-card">
+                    <h3>🥤 Coca-Cola</h3>
+                    <p>Bebidas refrescantes para suas festas.</p>
+                </div>
+
+                <div class="parceiro-card">
+                    <h3>🍺 Brahma</h3>
+                    <p>Cervejas e bebidas para eventos de adultos.</p>
+                </div>
+
+                <div class="parceiro-card">
+                    <h3>🍦 Sorveteria Gela Mais</h3>
+                    <p>Sorvetes e sobremesas geladas deliciosas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Orçamento -->
+    <section id="orcamento" class="orcamento-section">
+        <div class="container">
+            <h2>Solicite seu Orçamento</h2>
+            <p class="section-subtitle">Preencha o formulário abaixo para receber um orçamento personalizado</p>
+            
+            <div class="orcamento-container">
+                <form id="orcamentoForm" onsubmit="enviarOrcamento(event)">
+                    <!-- Informações Pessoais -->
+                    <div class="form-section">
+                        <h3>Informações Pessoais</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nomeCliente">Nome Completo *</label>
+                                <input type="text" id="nomeCliente" name="nomeCliente" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="emailCliente">Email *</label>
+                                <input type="email" id="emailCliente" name="emailCliente" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="telefonecliente">Telefone *</label>
+                                <input type="tel" id="telefonecliente" name="telefonecliente" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="dataEvento">Data do Evento *</label>
+                                <input type="date" id="dataEvento" name="dataEvento" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tipo de Evento -->
+                    <div class="form-section">
+                        <h3>Tipo de Evento</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tipoEvento">Selecione o tipo de evento *</label>
+                                <select id="tipoEvento" name="tipoEvento" onchange="atualizarPrecos()" required>
+                                    <option value="">-- Selecione --</option>
+                                    <option value="infantil">Festa Infantil</option>
+                                    <option value="aniversario">Aniversário</option>
+                                    <option value="casamento">Casamento</option>
+                                    <option value="corporativo">Evento Corporativo</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="numeroConvidados">Número de Convidados *</label>
+                                <input type="number" id="numeroConvidados" name="numeroConvidados" min="1" onchange="atualizarPrecos()" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Serviços -->
+                    <div class="form-section">
+                        <h3>Serviços Desejados</h3>
+                        <p class="form-hint">Selecione os serviços que deseja incluir em seu orçamento</p>
+                        
+                        <div class="servicos-checkbox">
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="buffet" name="servicos" value="buffet" onchange="atualizarPrecos()">
+                                    <span class="checkbox-text">🍽️ Buffet</span>
+                                </label>
+                                <div class="opcoes-servico" id="opcoesbuffet" style="display: none;">
+                                    <label class="radio-label">
+                                        <input type="radio" name="buffet-tipo" value="basico" data-preco="150">
+                                        <span>Buffet Básico - R$ 150,00 por pessoa</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="buffet-tipo" value="intermediario" data-preco="250">
+                                        <span>Buffet Intermediário - R$ 250,00 por pessoa</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="buffet-tipo" value="premium" data-preco="400">
+                                        <span>Buffet Premium - R$ 400,00 por pessoa</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="sobremesas" name="servicos" value="sobremesas" onchange="atualizarPrecos()">
+                                    <span class="checkbox-text">🍰 Sobremesas</span>
+                                </label>
+                                <div class="opcoes-servico" id="opcoessobremesas" style="display: none;">
+                                    <label class="radio-label">
+                                        <input type="radio" name="sobremesas-tipo" value="simples" data-preco="80">
+                                        <span>Bolo Simples - R$ 80,00</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="sobremesas-tipo" value="decorado" data-preco="150">
+                                        <span>Bolo Decorado - R$ 150,00</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="sobremesas-tipo" value="personalizado" data-preco="250">
+                                        <span>Bolo Personalizado - R$ 250,00</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="sobremesas-tipo" value="docinhos" data-preco="100">
+                                        <span>Docinhos Variados - R$ 100,00</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="bebidas" name="servicos" value="bebidas" onchange="atualizarPrecos()">
+                                    <span class="checkbox-text">🥤 Bebidas</span>
+                                </label>
+                                <div class="opcoes-servico" id="opcoesbebidas" style="display: none;">
+                                    <label class="radio-label">
+                                        <input type="radio" name="bebidas-tipo" value="refrigerantes" data-preco="60">
+                                        <span>Refrigerantes (caixa) - R$ 60,00</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="bebidas-tipo" value="suco" data-preco="40">
+                                        <span>Suco Natural (litro) - R$ 40,00</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="bebidas-tipo" value="variadas" data-preco="80">
+                                        <span>Água e Bebidas Variadas - R$ 80,00</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="bebidas-tipo" value="alcoolicas" data-preco="150">
+                                        <span>Bebidas Alcoólicas (seleção) - R$ 150,00</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="brinquedos" name="servicos" value="brinquedos" onchange="atualizarPrecos()">
+                                    <span class="checkbox-text">🎪 Brinquedos e Diversão</span>
+                                </label>
+                                <div class="opcoes-servico" id="opcoesbrinquedos" style="display: none;">
+                                    <label class="radio-label">
+                                        <input type="radio" name="brinquedos-tipo" value="pulapula" data-preco="200">
+                                        <span>Pula-pula - R$ 200,00</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="brinquedos-tipo" value="jogos" data-preco="150">
+                                        <span>Jogos e Atividades - R$ 150,00</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="brinquedos-tipo" value="animador" data-preco="250">
+                                        <span>Animador Infantil (2h) - R$ 250,00</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="brinquedos-tipo" value="pacote" data-preco="400">
+                                        <span>Pacote Completo Diversão - R$ 400,00</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Observações -->
+                    <div class="form-section">
+                        <h3>Observações Adicionais</h3>
+                        <div class="form-group">
+                            <label for="observacoes">Deixe-nos saber se tem alguma solicitação especial</label>
+                            <textarea id="observacoes" name="observacoes" rows="4" placeholder="Digite suas observações aqui..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Política de Privacidade -->
+                    <div class="privacy-checkbox">
+                        <label for="privacidadeCheckbox">
+                            <input type="checkbox" id="privacidadeCheckbox" name="privacidade" required>
+                            <span>Li e aceito a <a href="politica-de-privacidade.html" target="_blank">Política de Privacidade</a> da Party Organization *</span>
+                        </label>
+                    </div>
+
+                    <!-- Resumo do Orçamento -->
+                    <div class="orcamento-resumo">
+                        <h3>Resumo do Orçamento</h3>
+                        <div id="resumoDetalhes" class="resumo-detalhes">
+                            <p>Selecione os serviços para ver o orçamento</p>
+                        </div>
+                        <div class="resumo-total">
+                            <h2>Total: R$ <span id="totalOrcamento">0,00</span></h2>
+                        </div>
+                    </div>
+
+                    <!-- Botões -->
+                    <div class="form-buttons">
+                        <button type="reset" class="btn btn-secondary">Limpar Formulário</button>
+                        <button type="submit" class="btn btn-primary">Solicitar Orçamento</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Contato -->
+    <section id="contato" class="contato">
+        <div class="container">
+            <h2>Entre em Contato</h2>
+            <p class="section-subtitle">Atendimento online disponível 24/7</p>
+            
+            <div class="contato-content">
+                <div class="contato-info">
+                    <h3>Canais de Comunicação</h3>
+                    <div class="info-item">
+                        <span class="icon">📱</span>
+                        <div>
+                            <h4>Instagram</h4>
+                            <p>@partyorganization</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="icon">💬</span>
+                        <div>
+                            <h4>Chat Online</h4>
+                            <p>Disponível 24 horas por dia</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="icon">📧</span>
+                        <div>
+                            <h4>Email</h4>
+                            <p>contato@partyorganization.com.br</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contato-form" onsubmit="enviarFormulario(event)">
+                    <h3>Envie uma Mensagem</h3>
+                    <input type="text" placeholder="Seu Nome" required>
+                    <input type="email" placeholder="Seu Email" required>
+                    <textarea placeholder="Sua Mensagem" rows="5" required></textarea>
+                    <button type="submit" class="btn btn-primary">Enviar</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Party Organization. Todos os direitos reservados.</p>
+            <p>Organize sua festa perfeita conosco!</p>
+            <div style="margin-top: 1rem; font-size: 0.95rem;">
+                <a href="politica-de-privacidade.html" style="color: white; text-decoration: none; margin: 0 1rem; transition: opacity 0.3s ease;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">Política de Privacidade</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+// Conteúdo do script.js
+// Função para rolar até uma seção
+function scrollToSection(sectionId) {
+    const element = document.getElementById(sectionId);
+    if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+// Função para mostrar/ocultar opções de serviço
+function atualizarPrecos() {
+    const servicos = ['buffet', 'sobremesas', 'bebidas', 'brinquedos'];
+    
+    servicos.forEach(servico => {
+        const checkbox = document.getElementById(servico);
+        const opcoes = document.getElementById(`opcoes${servico}`);
+        
+        if (checkbox && opcoes) {
+            if (checkbox.checked) {
+                opcoes.style.display = 'block';
+            } else {
+                opcoes.style.display = 'none';
+                // Desmarcar todos os radio buttons
+                const radios = opcoes.querySelectorAll('input[type="radio"]');
+                radios.forEach(radio => radio.checked = false);
+            }
+        }
+    });
+    
+    // Atualizar resumo
+    atualizarResumo();
+}
+
+// Função para atualizar o resumo do orçamento
+function atualizarResumo() {
+    const numeroConvidados = parseInt(document.getElementById('numeroConvidados').value) || 0;
+    const tipoEvento = document.getElementById('tipoEvento').value;
+    const resumoDetalhes = document.getElementById('resumoDetalhes');
+    const totalOrcamento = document.getElementById('totalOrcamento');
+    
+    let total = 0;
+    let detalhes = [];
+    
+    // Verificar cada serviço
+    const servicos = ['buffet', 'sobremesas', 'bebidas', 'brinquedos'];
+    
+    servicos.forEach(servico => {
+        const checkbox = document.getElementById(servico);
+        
+        if (checkbox && checkbox.checked) {
+            const radioSelecionado = document.querySelector(`input[name="${servico}-tipo"]:checked`);
+            
+            if (radioSelecionado) {
+                const preco = parseFloat(radioSelecionado.dataset.preco);
+                const nomeOpcao = radioSelecionado.nextElementSibling.textContent.trim();
+                
+                let subtotal = 0;
+                
+                // Serviços por pessoa (buffet)
+                if (servico === 'buffet' && numeroConvidados > 0) {
+                    subtotal = preco * numeroConvidados;
+                    detalhes.push(`${nomeOpcao} (${numeroConvidados} pessoas): R$ ${subtotal.toFixed(2)}`);
+                } else if (servico !== 'buffet') {
+                    subtotal = preco;
+                    detalhes.push(`${nomeOpcao}: R$ ${subtotal.toFixed(2)}`);
+                }
+                
+                total += subtotal;
+            }
+        }
+    });
+    
+    // Atualizar exibição
+    if (detalhes.length === 0) {
+        resumoDetalhes.innerHTML = '<p>Selecione os serviços para ver o orçamento</p>';
+    } else {
+        resumoDetalhes.innerHTML = '<ul>' + detalhes.map(d => `<li>${d}</li>`).join('') + '</ul>';
+    }
+    
+    totalOrcamento.textContent = total.toFixed(2).replace('.', ',');
+}
+
+// Função para enviar o formulário de orçamento
+function enviarOrcamento(event) {
+    event.preventDefault();
+    
+    const nomeCliente = document.getElementById('nomeCliente').value;
+    const emailCliente = document.getElementById('emailCliente').value;
+    const telefoneCliente = document.getElementById('telefonecliente').value;
+    const dataEvento = document.getElementById('dataEvento').value;
+    const tipoEvento = document.getElementById('tipoEvento').value;
+    const numeroConvidados = document.getElementById('numeroConvidados').value;
+    const observacoes = document.getElementById('observacoes').value;
+    const totalOrcamento = document.getElementById('totalOrcamento').textContent;
+    
+    // Validar se a política de privacidade foi aceita
+    const privacidadeCheckbox = document.getElementById('privacidadeCheckbox');
+    if (!privacidadeCheckbox || !privacidadeCheckbox.checked) {
+        alert('Por favor, leia e aceite a Política de Privacidade para continuar!');
+        return;
+    }
+    
+    // Validar se algum serviço foi selecionado
+    const servicos = ['buffet', 'sobremesas', 'bebidas', 'brinquedos'];
+    let algumServicoSelecionado = false;
+    
+    servicos.forEach(servico => {
+        const checkbox = document.getElementById(servico);
+        if (checkbox && checkbox.checked) {
+            algumServicoSelecionado = true;
+        }
+    });
+    
+    if (!algumServicoSelecionado) {
+        alert('Por favor, selecione pelo menos um serviço!');
+        return;
+    }
+    
+    // Montar mensagem de confirmação
+    let mensagem = `
+╔════════════════════════════════════════╗
+║   ORÇAMENTO SOLICITADO COM SUCESSO!    ║
+╚════════════════════════════════════════╝
+
+📋 INFORMAÇÕES PESSOAIS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Nome: ${nomeCliente}
+Email: ${emailCliente}
+Telefone: ${telefoneCliente}
+
+🎉 DETALHES DO EVENTO:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Tipo de Evento: ${tipoEvento.charAt(0).toUpperCase() + tipoEvento.slice(1)}
+Data: ${new Date(dataEvento).toLocaleDateString('pt-BR')}
+Número de Convidados: ${numeroConvidados}
+
+💰 ORÇAMENTO TOTAL: R$ ${totalOrcamento}
+
+📝 OBSERVAÇÕES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${observacoes || 'Nenhuma observação adicional'}
+
+✅ PRÓXIMOS PASSOS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Você receberá um email em breve com:
+• Confirmação do orçamento
+• Detalhes dos serviços
+• Opções de pagamento
+• Disponibilidade de datas
+
+Obrigado por escolher a Party Organization!
+Estamos ansiosos para fazer sua festa perfeita! 🎊
+    `;
+    
+    alert(mensagem);
+    
+    // Limpar formulário
+    document.getElementById('orcamentoForm').reset();
+    
+    // Resetar resumo
+    document.getElementById('resumoDetalhes').innerHTML = '<p>Selecione os serviços para ver o orçamento</p>';
+    document.getElementById('totalOrcamento').textContent = '0,00';
+    
+    // Ocultar opções de serviços
+    const servicos_ids = ['buffet', 'sobremesas', 'bebidas', 'brinquedos'];
+    servicos_ids.forEach(servico => {
+        const opcoes = document.getElementById(`opcoes${servico}`);
+        if (opcoes) {
+            opcoes.style.display = 'none';
+        }
+    });
+    
+    // Rolar para o topo
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Função para enviar formulário de contato
+function enviarFormulario(event) {
+    event.preventDefault();
+    
+    const form = event.target;
+    const nome = form.querySelector('input[type="text"]').value;
+    const email = form.querySelector('input[type="email"]').value;
+    const mensagem = form.querySelector('textarea').value;
+    
+    const mensagemCompleta = `
+    Obrigado por entrar em contato, ${nome}!
+    
+    Recebemos sua mensagem:
+    "${mensagem}"
+    
+    Responderemos em breve para o email: ${email}
+    
+    Atenciosamente,
+    Party Organization
+    `;
+    
+    alert(mensagemCompleta);
+    form.reset();
+}
+
+// Inicializar ao carregar a página
+document.addEventListener('DOMContentLoaded', function() {
+    // Adicionar event listeners para atualização em tempo real
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][name="servicos"]');
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', atualizarPrecos);
+    });
+    
+    const radios = document.querySelectorAll('input[type="radio"]');
+    radios.forEach(radio => {
+        radio.addEventListener('change', atualizarResumo);
+    });
+    
+    const numeroConvidados = document.getElementById('numeroConvidados');
+    if (numeroConvidados) {
+        numeroConvidados.addEventListener('change', atualizarResumo);
+    }
+});
+    </script>
+</body>
+</html>
